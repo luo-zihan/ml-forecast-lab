@@ -1,0 +1,10 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+showEmailPrompt = false
+address = "localhost"
+maxUploadSize = 50
+
+[runner]
+fastReruns = true

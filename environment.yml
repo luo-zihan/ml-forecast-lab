@@ -1,0 +1,9 @@
+# Create the isolated environment with conda env create -f environment.yml.
+name: ml-lab-ui01
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - pip
+  - pip:
+      - -r requirements-lock.txt
