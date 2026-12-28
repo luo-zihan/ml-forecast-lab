@@ -86,12 +86,17 @@ with tab1:
         st.dataframe(fut, hide_index=True)
 
 with tab2:
-    cal = jread(PI01_01 / "calibration_frozen.json")
-    st.markdown(f"**PI01-01 凍結校準**（批次 {PI01_01.name}；{cal['approval']}）")
-    st.dataframe(cread(PI01_01 / "calibration.csv"), hide_index=True)
+    calibration_meta = PI01_01 / "calibration_frozen.json"
+    calibration_table = PI01_01 / "calibration.csv"
+    if calibration_meta.is_file() and calibration_table.is_file():
+        cal = jread(calibration_meta)
+        st.markdown(f"**PI01-01 凍結校準**（批次 {PI01_01.name}；{cal['approval']}）")
+        st.dataframe(cread(calibration_table), hide_index=True)
+    else:
+        st.info("此環境未提供 PI01-01 歷史校準檔。可在「工作台預測與區間」分頁使用目前資料集。")
     b2 = latest_batch(PI01 / "pi01_02_output")
     if b2 is None:
-        st.warning("PI01-02 尚未執行。")
+        st.info("此環境未提供 PI01-02 保留期區間評估檔。")
     else:
         man = jread(b2 / "manifest.json")
         ev = cread(b2 / "interval_evaluation.csv")
